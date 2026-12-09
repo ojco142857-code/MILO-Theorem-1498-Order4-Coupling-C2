@@ -1,4 +1,4 @@
-# Logro Matemático #08 — Teorema #1498 de MILO (`acoplamiento_orden4_Nst_cuadrado_Q9_y_nD_impar_c2`)
+# Teorema #1498 de MILO (`acoplamiento_orden4_Nst_cuadrado_Q9_y_nD_impar_c2`)
 
 ## Español
 
