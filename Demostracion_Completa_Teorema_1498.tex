@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+
+\title{Demostración completa del Teorema \#1498 de MILO:\\
+Acoplamiento incondicional de orden $d^4$, escalado en $Q_9 = y^2$ y $D n_D = s^2$,\\
+cotas de asimetría en soporte unitario y barrera diagonal $D \le 241$ en $c = 2$}
+\author{Guillermo Antonio Rojas Avilés\\MILO, Honda, Tolima, Colombia\\\url{https://cuadradosmagicos3x3.com/}}
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+El proyecto MILO estudia la existencia o imposibilidad de una matriz mágica primitiva $3 \times 3$ formada por nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) y distintos con ocho sumas mágicas iguales. Cerrados los centros primitivos con a lo sumo dos divisores primos distintos (Niveles $N_1$ y $N_2$), el Nivel 3 ($N_3$) analiza los centros triprimos $E = L^2 = p^{2a} q^{2b} r^{2c}$ ($p, q, r \equiv 1 \pmod 4$). En los sectores mixtos $G_{\mathrm{eff}} = D \cdot G' > G$ de la rama $c = 2$, el descenso gaussiano parcial enlaza los tres invariantes $C^2 n_D$, $C^2 N_*$ y $Q_9$ mediante tres identidades polinómicas maestras sobre $\mathbb{Z}$.
+
+\textbf{Enunciado completo (Teorema \#1498 y extensión estructural de cuatro motores).}
+El Teorema \#1498 del Índice Maestro de MILO (\path{acoplamiento_orden4_Nst_cuadrado_Q9_y_nD_impar_c2}, Sección 8.138, líneas 1064--1302 de \path{FORMAL_N3/ReciprocidadGaussPos2_CierreSC10_SC2_y_Orden4C2_8_138.lean}) supone que $D, G', C, F, z, a_D, n_D, N_*, Q_9, d \in \mathbb{Z}$ cumplen:
+\[
+\begin{aligned}
+C^2 n_D &= D^2 (G')^3 + 8 z^2 (3 F G' + 2 a_D)(D a_D + 2 F^3 z^2), \\
+C^2 N_* &= D^3 (G')^3 + 8 z^2 (D a_D + 2 F^3 z^2)(2 D a_D - 3 D F G' + 8 F^3 z^2), \\
+Q_9     &= 9 D^2 (G')^3 + 8 z^2 (3 F G' + 2 a_D)(D a_D - 3 D F G' + 6 F^3 z^2),
+\end{aligned}
+\]
+y demuestra cuatro bloques interconectados que desarrollamos paso a paso junto con cuatro motores estructurales:
+\begin{enumerate}
+  \item Identidad incondicional de orden $d^4$, diferencia exacta $C^2 N_* - D C^2 n_D$, transferencias cúbicas en $Q_9$ y $C^2 n_D$, e imparidad de $3 F G' + 2 a_D$ (Paso 1 y Motor 1).
+  \item Escalado automático en rama $-$ bajo $Q_9 = y^2$: $q^2 \mid Q_9$, $q^2 \mid (3 F G' + 2 a_D)$, $q^3 \mid (C^2 N_* - 128 F^6 z^6 + 192 D G' F^4 z^4)$ y $q^2 < 11 F G'$ (Paso 2).
+  \item Forzado automático en rama $+$ bajo $D n_D = s^2$ con $v_q(D) = 2k+1$ impar: $q \mid n_D \land q \mid a_D$ y cota $q^2 < 11 F G'$ cuando $q^2 \mid n_D$ (Paso 3).
+  \item Asimetría en soporte unitario ($G' \mid D$ y $D \mid G'$), origen exacto de $484, 58\,564 = 242^2$ y \textbf{barrera diagonal} $D = G' \implies D \le 241$ (Paso 4 y Motor 2), más pruebas de necesidad y testigo aritmético exacto (Paso 5 y Motores 3--4).
+\end{enumerate}
+
+\textbf{Delimitación honesta del alcance.} Esta demostración certifica incondicionalmente los cuatro bloques del Teorema \#1498 y el colapso diagonal $D \le 241$ dentro de las ventanas interiores de $c = 2$. No cierra el sector mixto de $c = 2$ por encima de la barrera de la Sección 8.135 ni el Nivel 3 ($N_3$) global; tanto $N_3$ como el problema general $9/9$ estrictamente positivo ($\omega(E) \ge 4$) permanecen abiertos.
+
+\section{Paso 1: Acoplamiento de orden $d^4$, identidad puente y transferencias cúbicas}
+\textbf{1.1. Identidad de orden $d^4$.} Expandiendo $C^2 N_* - D Q_9$ a partir de las definiciones:
+\[
+\begin{aligned}
+C^2 N_* - D Q_9
+&= D^3 (G')^3 - 9 D^3 (G')^3 + 8 z^2 \Big[(D a_D + 2 F^3 z^2)(2 D a_D - 3 D F G' + 8 F^3 z^2) \\
+&\qquad - D (3 F G' + 2 a_D)(D a_D - 3 D F G' + 6 F^3 z^2)\Big] \\
+&= -8 D^3 (G')^3 + 8 z^2 \Big[16 F^6 z^4 - 24 D G' F^4 z^2 + 9 D^2 (G')^2 F^2\Big] \\
+&= 128 F^6 z^6 - 192 D G' F^4 z^4 + 8 D^2 (G')^2 (9 F^2 z^2 - D G').
+\end{aligned}
+\]
+Trasladando los dos primeros términos al miembro izquierdo resulta la identidad incondicional
+\[
+C^2 N_* - 128 F^6 z^6 + 192 D G' F^4 z^4 - D Q_9 = 8 D^2 (G')^2 (9 F^2 z^2 - D G').
+\]
+En particular, $8 D^2 (G')^2$ divide siempre al miembro izquierdo (Motor 1), y si $d \mid D$ ($D = d D_1$) y $d \mid G'$ ($G' = d G_1$), entonces $D^2 (G')^2 = d^4 D_1^2 G_1^2$, por lo que $d^4$ divide exactamente al miembro izquierdo sin necesidad de asumir $d \mid a_D$.
+
+\textbf{1.2. Diferencia exacta $C^2 N_* - D C^2 n_D$.} Restando $D \cdot (C^2 n_D)$ de $C^2 N_*$, el término cúbico $D^3 (G')^3$ desaparece y el factor $8 z^2 (D a_D + 2 F^3 z^2)$ se extrae directamente:
+\[
+C^2 N_* - D (C^2 n_D) = 16 F z^2 (4 F^2 z^2 - 3 D G')(D a_D + 2 F^3 z^2).
+\]
+
+\textbf{1.3. Imparidad de $S := 3 F G' + 2 a_D$ y lema de ventana.} Si $F = 2 f_0 + 1$ y $G' = 2 g_0 + 1$ son impares, entonces $S = 2(6 f_0 g_0 + 3 f_0 + 3 g_0 + 1 + a_D) + 1 \equiv 1 \pmod 2$, luego $S \ne 0$. Además, si $d > 0$, $S \ne 0$, $-B < S < B$ y $d \mid S$ ($S = d k$ con $k \ne 0$), entonces $|k| \ge 1$ implica $d \le |d k| = |S| < B$.
+
+\textbf{1.4. Transferencias cúbicas en $Q_9$ y $C^2 n_D$.} Sea $\delta \in \mathbb{Z}$ con $\delta \mid D$ ($D = \delta D_1$) y $\delta \mid G'$ ($G' = \delta G_1$).
+\begin{itemize}
+  \item \emph{Para $Q_9$:} si $\operatorname{CoprimoZ}(\delta, 96 F^3 z^4)$ y $\delta^2 \mid Q_9$, la expansión de $Q_9$ da primero $\delta \mid (Q_9 - 96 F^3 z^4 a_D)$; como $\delta \mid Q_9$ y $\delta$ es coprimo con $96 F^3 z^4$, resulta $\delta \mid a_D$ ($a_D = \delta a_1$). Reemplazando $D = \delta D_1, G' = \delta G_1, a_D = \delta a_1$ en $Q_9$ se obtiene la identidad cúbica exacta
+  \[
+  Q_9 - 48 F^3 z^4 (3 F G' + 2 a_D) = \delta^3 \Big(9 \delta^2 D_1^2 G_1^3 + 8 z^2 D_1 (3 F G_1 + 2 a_1)(a_1 - 3 F G_1)\Big).
+  \]
+  Como $\delta^2 \mid Q_9$, $\delta^2 \mid \delta^3(\cdots)$ y $\operatorname{CoprimoZ}(\delta^2, 48 F^3 z^4)$, concluimos $\delta^2 \mid (3 F G' + 2 a_D)$.
+  \item \emph{Para $C^2 n_D$:} análogamente, si $\operatorname{CoprimoZ}(\delta, 32 F^3 z^4)$ y $\delta^2 \mid n_D$, primero $\delta \mid (C^2 n_D - 32 F^3 z^4 a_D)$ fuerza $\delta \mid a_D$ ($a_D = \delta a_1$), y luego la identidad cúbica exacta
+  \[
+  C^2 n_D - 16 F^3 z^4 (3 F G' + 2 a_D) = \delta^3 \Big(\delta^2 D_1^2 G_1^3 + 8 D_1 z^2 a_1 (3 F G_1 + 2 a_1)\Big)
+  \]
+  junto con $\operatorname{CoprimoZ}(\delta^2, 16 F^3 z^4)$ obliga a $\delta^2 \mid (3 F G' + 2 a_D)$. \hfill$\square$
+\end{itemize}
+
+\section{Paso 2: Escalado automático en rama $-$ bajo $Q_9 = y^2$}
+Sea $q$ primo con $q \mid D$ ($D = q D_1$), $q \mid G'$, $\operatorname{CoprimoZ}(q, 96 F^3 z^4)$, $Q_9 = y^2$ y $q \mid a_D$.
+\begin{enumerate}
+  \item Como $q \mid D, G', a_D$, de la expresión de $Q_9$ se sigue directamente $q \mid Q_9 = y^2$. Por primalidad de $q$, $q \mid y$, luego $q^2 \mid y^2 = Q_9$.
+  \item Por la transferencia cúbica del Paso 1.4 ($\delta = q$), $q^2 \mid Q_9 \implies q^2 \mid (3 F G' + 2 a_D)$.
+  \item Multiplicando $q^2 \mid Q_9$ por $q \mid D$ se tiene $q^3 \mid D Q_9$; como además $q^4$ divide a $C^2 N_* - 128 F^6 z^6 + 192 D G' F^4 z^4 - D Q_9$ (Paso 1.1), sumando ambos se obtiene $q^3 \mid (C^2 N_* - 128 F^6 z^6 + 192 D G' F^4 z^4)$.
+  \item Si $F, G' > 0$ son impares y $-6 F G' < a_D < 4 F G'$, entonces $-9 F G' < 3 F G' + 2 a_D < 11 F G'$, de modo que $|3 F G' + 2 a_D| < 11 F G'$ y el lema de ventana (Paso 1.3) entrega $q^2 < 11 F G'$. \hfill$\square$
+\end{enumerate}
+
+\section{Paso 3: Forzado automático en rama $+$ bajo $D n_D = s^2$ con $v_q(D)$ impar}
+\textbf{Lema de inducción sobre $k$.} \emph{Si $q$ es primo, $q \nmid D_0$ y $q^{2k+1} D_0 n_D = s^2$, entonces $q \mid n_D$.}
+\begin{itemize}
+  \item \emph{Base ($k = 0$):} de $q D_0 n_D = s^2$ sigue $q \mid s^2 \implies q \mid s$ ($s = q s_1$), de donde $D_0 n_D = q s_1^2$; como $q \nmid D_0$, necesariamente $q \mid n_D$.
+  \item \emph{Paso inductivo ($k \to k + 1$):} de $q^{2k+3} D_0 n_D = s^2$ sigue $q \mid s$ ($s = q s_1$), y cancelando $q^2 \ne 0$ resulta $q^{2k+1} D_0 n_D = s_1^2$, aplicando la hipótesis inductiva.
+\end{itemize}
+Así, en la rama $+$, $D = q^{2k+1} D_0$ ($q \nmid D_0$) y $D n_D = s^2$ fuerzan $q \mid n_D$. Como $q \mid D$ y $q \mid G'$, de $q \mid (C^2 n_D - 32 F^3 z^4 a_D)$ y $\operatorname{CoprimoZ}(q, 32 F^3 z^4)$ se deduce $q \mid a_D$. Si además $q^2 \mid n_D$, la transferencia del Paso 1.4 da $q^2 \mid (3 F G' + 2 a_D)$, y en la ventana $-142 F G' < 25 a_D < 100 F G'$ se cumple $-11 F G' < -\frac{209}{25} F G' < 3 F G' + 2 a_D < 11 F G'$, forzando $q^2 < 11 F G'$. \hfill$\square$
+
+\section{Paso 4: Asimetría en soporte unitario y barrera diagonal $D \le 241$}
+Supóngase $F, D, G' > 0$, $F, G'$ impares, $(F^2 + 1)^2 \le 4 D G'$ (luego $F^4 < 4 D G'$) y que rige cualquiera de las dos ventanas interiores (ambas implican $|3 F G' + 2 a_D| < 11 F G'$). Nótese que $4 \cdot 11^2 = 484$ y $4 \cdot 11^4 = 121 \cdot 484 = 58\,564 = 242^2$.
+\begin{itemize}
+  \item \textbf{Subcaso $G' \mid D$:} tomando $\delta = G'$ en el Paso 1.4, $(G')^2 \mid (3 F G' + 2 a_D) \implies (G')^2 < 11 F G' \implies G' < 11 F$. Luego $(G')^2 < 121 F^2$, de donde
+  \[
+  F^4 G' < (4 D G') G' = 4 D (G')^2 < 484 D F^2 \implies F^2 G' < 484 D,
+  \]
+  y por consiguiente $(G')^3 = (G')^2 G' < 121 F^2 G' < 121 \cdot 484 D = 58\,564 D$.
+  \item \textbf{Subcaso $D \mid G'$:} tomando $\delta = D$, $D^2 \mid (3 F G' + 2 a_D) \implies D^2 < 11 F G' \implies D^4 < 121 F^2 (G')^2$. Luego
+  \[
+  F^4 D^3 < (4 D G') D^3 = 4 G' D^4 < 484 F^2 (G')^3 \implies F^2 D^3 < 484 (G')^3,
+  \]
+  y por consiguiente $D^7 = D^4 D^3 < 121 (G')^2 (F^2 D^3) < 121 \cdot 484 (G')^5 = 58\,564 (G')^5$.
+  \item \textbf{Barrera diagonal $D = G'$ (Motor 2):} si $D = G' > 0$, la cota $D^3 < 58\,564 D$ cancela $D > 0$ dando $D^2 < 58\,564 = 242^2$; al ser $D$ entero, esto obliga a \textbf{$D \le 241$} ($241^2 = 58\,081 < 58\,564$). \hfill$\square$
+\end{itemize}
+
+\section{Paso 5: Necesidad formal de hipótesis y testigo aritmético exacto (Motores 3 y 4)}
+\textbf{Necesidad (Motor 3):}
+\begin{itemize}
+  \item Sin $F, G'$ impares: $(F, G', a_D) = (2, 1, -3)$ cae dentro de $-12 < -3 < 8$ pero anula $3 F G' + 2 a_D = 0$, invalidando el lema de ventana.
+  \item Sin $v_q(D)$ impar: $(q, D, n_D, s) = (5, 25, 1, 5)$ cumple $D n_D = 25 = 5^2$ con $5 \nmid n_D$.
+\end{itemize}
+
+\textbf{Testigo entero exacto (Motor 4):} fijando $(D, G', F, z, a_D, C) = (5, 5, 1, 1, 5, 1)$ se obtienen:
+\[
+3 F G' + 2 a_D = 25 = 5^2, \qquad n_D = 8525 = 25 \cdot 341, \qquad Q_9 = 19325 = 25 \cdot 773, \qquad N_* = 11953,
+\]
+\[
+C^2 N_* - 128 F^6 z^6 + 192 D G' F^4 z^4 = 16625 = 5^3 \cdot 133,
+\]
+\[
+C^2 N_* - 128 F^6 z^6 + 192 D G' F^4 z^4 - D Q_9 = -80000 = 8 \cdot 5^2 \cdot 5^2 \cdot (9 - 25) = 5^4 \cdot (-128),
+\]
+cumpliendo simultáneamente las divisibilidades por $5^2, 5^3, 5^4$ y la barrera diagonal $D = G' = 5 \le 241$.
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+El paquete incluye dos módulos Lean 4.36.0 + Mathlib compilados en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}, \texttt{EXIT\_CODE=0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide}):
+\begin{itemize}
+  \item \path{Teorema1498AcoplamientoOrden4C2.lean}: extracto puro del Teorema \#1498 (\path{acoplamiento_orden4_Nst_cuadrado_Q9_y_nD_impar_c2}).
+  \item \path{Teorema1498AcoplamientoOrden4C2Verificado.lean}: importa el extracto puro y certifica los cuatro motores (\path{identidades_puente_y_paridad_1498}, \path{cota_diagonal_y_constantes_1498}, \path{necesidad_hipotesis_imparidad_y_exponente_impar_1498}, \path{testigos_aritmeticos_consistencia_1498}) y el Teorema Maestro (\path{teorema_1498_maestro_acoplamiento_orden4_c2}), todos exclusivamente sobre axiomas estándar.
+\end{itemize}
+
+\textbf{Alcance honesto.} Quedan certificados el acoplamiento de orden $d^4$, las transferencias de $Q_9 = y^2$ y $D n_D = s^2$, las cotas de asimetría en soporte unitario y la barrera diagonal $D \le 241$ en $c = 2$; el cierre global del Nivel 3 ($N_3$) y el problema general $9/9$ estrictamente positivo ($\omega(E) \ge 4$) permanecen abiertos.
+
+\end{document}

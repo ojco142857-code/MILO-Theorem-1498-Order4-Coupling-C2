@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+
+\title{Acoplamiento incondicional de orden $d^4$, escalado cuadrático en $Q_9 = y^2$ y $D n_D = s^2$,\\
+y cotas de asimetría en soporte unitario de la rama $c = 2$ del Nivel $N_3$\\[4pt]
+\large Teorema \#1498 del Índice Maestro de MILO (\texttt{acoplamiento\_orden4\_Nst\_cuadrado\_Q9\_y\_nD\_impar\_c2})}
+\author{Guillermo Antonio Rojas Avilés\\MILO, Honda, Tolima, Colombia\\\url{https://cuadradosmagicos3x3.com/}}
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En la investigación del proyecto MILO sobre la existencia de un cuadrado mágico primitivo $3 \times 3$ formado por nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$) y distintos, el remanente de la rama de dos parejas coprimas ($c = 2$) en el Nivel 3 ($N_3$, centros triprimos $E = p^{2a} q^{2b} r^{2c}$) se concentra en los sectores mixtos $G_{\mathrm{eff}} = D \cdot G' > G$. El \textbf{Teorema \#1498} del Índice Maestro de MILO (\texttt{acoplamiento\_orden4\_Nst\_cuadrado\_Q9\_y\_nD\_impar\_c2}, Sección 8.138) establece un puente aritmético unificado sobre $\mathbb{Z}$ válido en ambas ramas ($+$ y $-$): (i) la identidad incondicional de acoplamiento de orden $d^4$ entre $C^2 N_*$ y $D Q_9$, (ii) el escalado automático $q^2 \mid Q_9$, $q^2 \mid (3 F G' + 2 a_D)$, $q^3 \mid (C^2 N_* - 128 F^6 z^6 + 192 D G' F^4 z^4)$ y $q^2 < 11 F G'$ bajo $Q_9 = y^2$ en rama $-$, (iii) el forzado automático $q \mid n_D \land q \mid a_D$ bajo $D n_D = s^2$ con $v_q(D)$ impar en rama $+$, y (iv) las cotas explícitas de asimetría en soporte unitario ($F^2 G' < 484 D$, $(G')^3 < 58\,564 D$ si $G' \mid D$; $F^2 D^3 < 484 (G')^3$, $D^7 < 58\,564 (G')^5$ si $D \mid G'$). En este artículo presentamos su demostración completa junto con cuatro motores estructurales derivados, incluida la identidad puente $C^2 N_* - D C^2 n_D$, la \textbf{barrera diagonal} $D = G' \implies D \le 241$, pruebas formales de necesidad y un testigo aritmético exacto, todo verificado en Lean 4.36.0 + Mathlib sin \texttt{sorry} ni \texttt{native\_decide}.
+\end{abstract}
+
+\textbf{Palabras clave.} Cuadrados mágicos de cuadrados, centros triprimos ($N_3$), rama $c = 2$, sectores mixtos, transferencias cúbicas, cotas diofánticas, verificación formal en Lean 4.
+
+\section{Introducción y alcance del resultado}
+El problema de determinar si existe una matriz mágica primitiva $3 \times 3$ cuyas nueve entradas son cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) y distintos, con ocho sumas mágicas iguales (tres filas, tres columnas y dos diagonales), permanece abierto. Sus pilares modernos comprenden la reformulación elíptica de Bremner \cite{bremner}, el análisis en enteros gaussianos y anillos finitos de Cain \cite{cain}, la existencia constructiva en órdenes $\ge 4$ de Rome y Yamagishi \cite{rome} y la geometría algebraica de la superficie asociada estudiada por Auel y Singer \cite{auel}.
+
+En el proyecto MILO quedaron previamente excluidos los centros primitivos con a lo sumo dos divisores primos distintos (Niveles $N_1$ y $N_2$). Dentro del nivel triprimo $N_3$ ($L = p^a q^b r^c$, $p, q, r \equiv 1 \pmod 4$), el régimen $c = 2$ con $G^2 < P$ y el subcaso cruzado $\{q, r\}$ quedaron cerrados, concentrándose el remanente en los \textbf{sectores mixtos} $G_{\mathrm{eff}} = D \cdot G' > G$, gobernados por las tres ecuaciones maestras sobre $\mathbb{Z}$ \cite{sec8138}:
+\[
+\begin{aligned}
+C^2 n_D &= D^2 (G')^3 + 8 z^2 (3 F G' + 2 a_D)(D a_D + 2 F^3 z^2), \\
+C^2 N_* &= D^3 (G')^3 + 8 z^2 (D a_D + 2 F^3 z^2)(2 D a_D - 3 D F G' + 8 F^3 z^2), \\
+Q_9     &= 9 D^2 (G')^3 + 8 z^2 (3 F G' + 2 a_D)(D a_D - 3 D F G' + 6 F^3 z^2).
+\end{aligned}
+\]
+Este artículo desarrolla la demostración completa y la certificación formal del \textbf{Teorema \#1498} del Índice Maestro de MILO (\texttt{acoplamiento\_orden4\_Nst\_cuadrado\_Q9\_y\_nD\_impar\_c2}):
+
+\medskip
+\textbf{Teorema (Teorema \#1498 y colapso diagonal $D = G' \implies D \le 241$).}
+\emph{Bajo las tres ecuaciones maestras anteriores sobre $\mathbb{Z}$:}
+\begin{enumerate}
+  \item \emph{\textbf{Acoplamiento de orden $d^4$:} rige la identidad incondicional}
+  \[
+  C^2 N_* - 128 F^6 z^6 + 192 D G' F^4 z^4 - D Q_9 = 8 D^2 (G')^2 (9 F^2 z^2 - D G'),
+  \]
+  \emph{de modo que $d \mid D \land d \mid G' \implies d^4 \mid (C^2 N_* - 128 F^6 z^6 + 192 D G' F^4 z^4 - D Q_9)$ sin asumir $d \mid a_D$.}
+  \item \emph{\textbf{Rama $-$ ($Q_9 = y^2$):} para todo primo $q \mid \gcd(D, G')$ coprimo con $96 F^3 z^4$, si $Q_9 = y^2$ y $q \mid a_D$, entonces $q^2 \mid Q_9$, $q^2 \mid (3 F G' + 2 a_D)$, $q^3 \mid (C^2 N_* - 128 F^6 z^6 + 192 D G' F^4 z^4)$, y en la ventana interior $-6 F G' < a_D < 4 F G'$ ($F, G' > 0$ impares) se cumple $q^2 < 11 F G'$.}
+  \item \emph{\textbf{Rama $+$ ($D n_D = s^2$):} si $D = q^{2k+1} D_0$ ($q \nmid D_0$), $q \mid G'$, $\gcd(q, C) = \gcd(q, 32 F^3 z^4) = 1$ y $D n_D = s^2$, entonces $q \mid n_D \land q \mid a_D$; si además $q^2 \mid n_D$, entonces $q^2 \mid (3 F G' + 2 a_D)$ y en $-142 F G' < 25 a_D < 100 F G'$ rige $q^2 < 11 F G'$.}
+  \item \emph{\textbf{Asimetría en soporte unitario y barrera diagonal:} para $F, D, G' > 0$ con $F, G'$ impares y $(F^2 + 1)^2 \le 4 D G'$ en cualquiera de ambas ventanas interiores, si $G' \mid D$ y $(G')^2 \mid Q_9$ o $(G')^2 \mid n_D$ (coprimo), entonces $F^2 G' < 484 D \land (G')^3 < 58\,564 D$; si $D \mid G'$ y $D^2 \mid Q_9$ o $D^2 \mid n_D$, entonces $F^2 D^3 < 484 (G')^3 \land D^7 < 58\,564 (G')^5$. En particular, en la diagonal $D = G'$ se fuerza la barrera finita $D \le 241$.}
+\end{enumerate}
+\medskip
+
+\textbf{Delimitación honesta del alcance.} Este resultado certifica incondicionalmente el acoplamiento de orden $d^4$, las transferencias cuadráticas/cúbicas en las ramas $+$ y $-$, las cotas de asimetría en soporte unitario y la barrera diagonal $D \le 241$ dentro de las ventanas interiores de $c = 2$. No cierra por sí solo el sector mixto de $c = 2$ por encima de la barrera de la Sección 8.135 ni el nivel triprimo $N_3$ global; tanto $N_3$ como el problema general $9/9$ estrictamente positivo ($\omega(E) \ge 4$) permanecen abiertos.
+
+\section{Acoplamiento de orden $d^4$ y transferencias cúbicas en $Q_9$ y $C^2 n_D$}
+La identidad de orden $d^4$ resulta directamente de expandir $C^2 N_* - D Q_9$, observando que los términos en $a_D^2$, $a_D$ y las potencias más altas de $F z$ se cancelan exactamente, dejando el residuo $128 F^6 z^6 - 192 D G' F^4 z^4 + 8 D^2 (G')^2 (9 F^2 z^2 - D G')$ \cite{dem}. Asimismo, el Motor 1 certifica la diferencia directa entre $C^2 N_*$ y $D C^2 n_D$:
+\[
+C^2 N_* - D C^2 n_D = 16 F z^2 (4 F^2 z^2 - 3 D G')(D a_D + 2 F^3 z^2).
+\]
+Para cualquier $\delta \mid \gcd(D, G')$, escribiendo $D = \delta D_1$ y $G' = \delta G_1$, las definiciones de $Q_9$ y $C^2 n_D$ arrojan primero $\delta \mid (Q_9 - 96 F^3 z^4 a_D)$ y $\delta \mid (C^2 n_D - 32 F^3 z^4 a_D)$, forzando $\delta \mid a_D$ ($\delta \mid Q_9$ ó $\delta \mid n_D$ bajo coprimalidad). Sustituyendo $a_D = \delta a_1$, emergen las \textbf{transferencias cúbicas}:
+\[
+\delta^3 \mid \big(Q_9 - 48 F^3 z^4 (3 F G' + 2 a_D)\big), \qquad
+\delta^3 \mid \big(C^2 n_D - 16 F^3 z^4 (3 F G' + 2 a_D)\big),
+\]
+de donde $\delta^2 \mid Q_9$ (resp.\ $\delta^2 \mid n_D$) obliga inmediatamente a $\delta^2 \mid (3 F G' + 2 a_D)$.
+
+\section{Asimetría en soporte unitario, barrera diagonal y necesidad}
+Cuando $F$ y $G'$ son impares, $3 F G' + 2 a_D \equiv 1 \pmod 2$ es estrictamente no nulo. Tanto la ventana $-6 F G' < a_D < 4 F G'$ (rama $-$) como $-142 F G' < 25 a_D < 100 F G'$ (rama $+$) implican $|3 F G' + 2 a_D| < 11 F G'$. Por ello, cualquier divisor positivo $\delta^2 \mid (3 F G' + 2 a_D)$ satisface $\delta^2 < 11 F G'$. Combinando esto con $F^4 < (F^2 + 1)^2 \le 4 D G'$ y las constantes exactas $4 \cdot 11^2 = 484$ y $4 \cdot 11^4 = 58\,564 = 242^2$ se obtienen:
+\begin{itemize}
+  \item Si $G' \mid D$ ($\delta = G'$): $G' < 11 F \implies F^4 G' < 4 D (11 F)^2 = 484 D F^2 \implies F^2 G' < 484 D$, y $(G')^3 < 121 F^2 G' < 58\,564 D$. En la diagonal $D = G'$, resulta $D^2 < 58\,564 = 242^2$, forzando \textbf{$D \le 241$} (Motor 2).
+  \item Si $D \mid G'$ ($\delta = D$): $D^4 < 121 F^2 (G')^2 \implies F^4 D^3 < 4 G' D^4 < 484 F^2 (G')^3 \implies F^2 D^3 < 484 (G')^3$, y $D^7 = D^4 D^3 < 121 (G')^2 (F^2 D^3) < 58\,564 (G')^5$.
+\end{itemize}
+El Motor 3 demuestra la necesidad estricta de la imparidad de $F, G'$ (contraejemplo $F=2, G'=1, a_D=-3 \implies 3 F G' + 2 a_D = 0$) y de la imparidad de $v_q(D)$ en $D n_D = s^2$ (contraejemplo $q = 5, D = 25, n_D = 1, s = 5$ con $5 \nmid n_D$). El Motor 4 certifica el testigo entero exacto $(D, G', F, z, a_D, C) = (5, 5, 1, 1, 5, 1)$, donde $3 F G' + 2 a_D = 25$, $n_D = 8525$, $Q_9 = 19325$, $N_* = 11953$, $5^3 \mid 16625$ y $5^4 \mid (-80000)$.
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+El paquete \path{08_Teorema_1498_Acoplamiento_Orden4_C2/} contiene el extracto puro (\texttt{Teorema1498\allowbreak AcoplamientoOrden4C2.lean}) y el objetivo Lake extendido (\texttt{Teorema1498\allowbreak AcoplamientoOrden4C2\allowbreak Verificado.lean}), compilados en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{EXIT\_CODE=0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide}, exclusivamente sobre axiomas estándar):
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{57mm}p{59mm}p{39mm}@{}}
+\hline
+\textbf{Declaración en Lean 4} & \textbf{Contenido certificado} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{acoplamiento\_orden4\_Nst\_cuadrado\_}\\\texttt{Q9\_y\_nD\_impar\_c2} & Teorema \#1498 puro (4 bloques completos) & \texttt{propext, choice, Quot.sound} \\
+\texttt{identidades\_puente\_y\_paridad\_1498} & Motor 1: $C^2 N_* - D C^2 n_D$, $8 D^2 (G')^2 \mid (\cdots)$ y paridad & \texttt{propext, Quot.sound} \\
+\texttt{cota\_diagonal\_y\_constantes\_1498} & Motor 2: $484, 58564 = 242^2$ y barrera diagonal $D \le 241$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{necesidad\_hipotesis\_imparidad\_y\_}\\\texttt{exponente\_impar\_1498} & Motor 3: contraejemplos de imparidad y de $v_q(D)$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{testigos\_aritmeticos\_consistencia\_1498} & Motor 4: testigo exacto en $(5, 5, 1, 1, 5, 1)$ & \texttt{propext} \\
+\texttt{teorema\_1498\_maestro\_acoplamiento\_}\\\texttt{orden4\_c2} & Teorema Maestro unificado del Logro \#08 & \texttt{propext, choice, Quot.sound} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica 88 (1999), 289--297. \url{https://matwbn.icm.edu.pl/ksiazki/aa/aa88/aa8837.pdf}.
+\bibitem{cain} O. Cain, \emph{Gaussian Integers, Rings, Finite Fields, and the Magic Square of Squares}, arXiv:1908.03236 (2019). \url{https://arxiv.org/abs/1908.03236}.
+\bibitem{rome} N. Rome y S. Yamagishi, \emph{On the existence of magic squares of powers}, Research in Number Theory 11, 91 (2025). \url{https://doi.org/10.1007/s40993-025-00671-5}.
+\bibitem{auel} A. Auel y B. Singer, \emph{The algebraic geometry of 3-by-3 magic squares of squares}, arXiv:2609.09351 (2026). \url{https://arxiv.org/abs/2609.09351}.
+\bibitem{sec8138} Sistema MILO. Sección 8.138, \path{FORMAL_N3/ReciprocidadGaussPos2_CierreSC10_SC2_y_Orden4C2_8_138.lean}, declaración \path{acoplamiento_orden4_Nst_cuadrado_Q9_y_nD_impar_c2} (líneas 1064--1302).
+\bibitem{dem} G. A. Rojas Avilés (Sistema MILO). \emph{Demostración completa del Teorema \#1498 de MILO}. Documento adjunto del paquete \path{08_Teorema_1498_Acoplamiento_Orden4_C2}.
+\end{thebibliography}
+\end{document}

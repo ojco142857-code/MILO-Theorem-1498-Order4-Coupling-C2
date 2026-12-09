@@ -1,0 +1,21 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'CuadradosMagicos3x3.Nivel3.Seccion8_138.acoplamiento_orden4_Nst_cuadrado_Q9_y_nD_impar_c2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_138.acoplamiento_orden4_Nst_cuadrado_Q9_y_nD_impar_c2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_138.identidades_puente_y_paridad_1498' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_138.cota_diagonal_y_constantes_1498' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_138.necesidad_hipotesis_imparidad_y_exponente_impar_1498' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_138.testigos_aritmeticos_consistencia_1498' depends on axioms: [propext]
+'CuadradosMagicos3x3.Nivel3.Seccion8_138.teorema_1498_maestro_acoplamiento_orden4_c2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0
